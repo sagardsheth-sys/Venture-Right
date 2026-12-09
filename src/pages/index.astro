@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Fill from '../components/Fill.astro';
 import LotTrace from '../components/LotTrace.astro';
+import ProductScreens from '../components/ProductScreens.astro';
 import {
-  hero, changes, capabilities, compare, steps, timelinesConfirmed, industries,
-  regulatoryNote, results, founder, plans, contact,
+  hero, changes, capabilities, compare, steps, industries,
+  regulatoryNote, team, teamQuote, plans, contact,
 } from '../data/site';
 const book = contact.bookingUrl || '#contact';
 ---
@@ -77,10 +77,6 @@ const book = contact.bookingUrl || '#contact';
       <ol class="steps">
         {steps.map((s) => <li><div class="wk">{s.when}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}
       </ol>
-      <p class="note" style="margin-top:22px">
-        Timelines are typical ranges and depend on scope.
-        {!timelinesConfirmed && <span class="fill" data-placeholder>Confirm or adjust these ranges</span>}
-      </p>
     </div>
   </section>
 
@@ -99,28 +95,30 @@ const book = contact.bookingUrl || '#contact';
     <div class="wrap">
       <div class="sec-h">
         <h2>Already running in real plants.</h2>
-        <p class="sub">Our ERP core runs today in manufacturing businesses we own or operate. These are the results we have seen there.</p>
+        <p class="sub">Our ERP core runs every day in manufacturing businesses we own or operate: shop floor, leadership and quality teams all work from it.</p>
       </div>
-      <div class="proof">
-        {results.map((r, i) => (
-          <div class="pc">
-            <Fill class="big" value={r.headline} hint={`Result ${i + 1}`} />
-            <p><Fill value={r.detail} hint={r.hint} /></p>
-          </div>
-        ))}
-      </div>
+      <ProductScreens />
     </div>
   </section>
 
   <section class="band" id="founder" style="background:var(--panel)">
-    <div class="wrap founder">
-      {founder.photo
-        ? <img class="photo" style="object-fit:cover;padding:0;border:0" src={founder.photo} alt={`${founder.name}, ${founder.role} of Venture Right`} width="380" height="475" />
-        : <div class="photo"><span><span class="fill" data-placeholder>Founder photo</span><br />4:5 portrait works best</span></div>}
-      <div>
-        <h2>{founder.name}, {founder.role}</h2>
-        <blockquote>{founder.quote}</blockquote>
-        <p class="who"><Fill value={founder.bio} hint="Add your background: years in operations, engineering and development, the companies and industries you have run, and your role in each." /></p>
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Operators first, builders second.</h2>
+        <blockquote class="tq">{teamQuote}</blockquote>
+      </div>
+      <div class="team">
+        {team.map((m) => (
+          <article class="pp">
+            <img src={m.photo} alt={m.name} width="112" height="112" loading="lazy" />
+            <div>
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p class="bio">{m.bio}</p>
+              <a class="li" href={m.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -138,7 +136,7 @@ const book = contact.bookingUrl || '#contact';
             <h3>{p.title}</h3>
             <p class="sub" style="font-size:15.5px">{p.summary}</p>
             <ul>{p.items.map((x) => <li>{x}</li>)}</ul>
-            <p><Fill value={p.price} hint="Pricing or “by quote”" /></p>
+            <a class="li" href="#contact">Call to discuss pricing</a>
           </div>
         ))}
       </div>
@@ -156,13 +154,12 @@ const book = contact.bookingUrl || '#contact';
           {contact.bookingUrl
             ? <a class="btn b1" href={contact.bookingUrl}>Book a call</a>
             : contact.email
-              ? <a class="btn b1" href={`mailto:${contact.email}`}>Email us</a>
+              ? <a class="btn b1" href={`mailto:${contact.email}?subject=Venture%20Right%20intro%20call`}>Email to book a call</a>
               : <a class="btn b1" href="#contact">Book a call</a>}
         </div>
         <p class="contact">
           Email: {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span class="fill" data-placeholder>hello@yourdomain.com</span>}<br />
-          Phone: {contact.phone ? <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a> : <span class="fill" data-placeholder>your number</span>}<br />
-          {!contact.bookingUrl && <>Booking link: <span class="fill" data-placeholder>your Calendly or booking URL</span></>}
+          Phone: {contact.phone ? <><a href={`tel:+1${contact.phone.replace(/[^\d]/g, '')}`} style="white-space:nowrap">{contact.phone}</a>{contact.phoneName && ` (${contact.phoneName})`}</> : <span class="fill" data-placeholder>your number</span>}
         </p>
       </div>
     </div>

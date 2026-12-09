@@ -10,14 +10,13 @@ export type IconName =
   | 'sign' | 'cash' | 'alert' | 'grid' | 'x' | 'ok';
 
 export const contact = {
-  /** e.g. 'hello@ventureright.com' */
-  email: null as string | null,
-  /** e.g. '+1 (555) 123-4567' */
-  phone: null as string | null,
+  email: 'sagar@ventureright.app' as string | null,
+  phone: '435-503-2538' as string | null,
+  /** Who answers the phone number above. */
+  phoneName: 'Rob Willoughby',
   /** Calendly or other booking URL. When set, every "Book a call" button links to it. */
   bookingUrl: null as string | null,
-  /** e.g. 'Austin, Texas' */
-  location: null as string | null,
+  location: 'Michigan, USA' as string | null,
 };
 
 export const meta = {
@@ -76,8 +75,6 @@ export const compare = {
   ],
 };
 
-/** Timelines are drafts: confirm them, then set `timelinesConfirmed` to true to remove the highlight. */
-export const timelinesConfirmed = false;
 export const steps = [
   { when: 'Week 1–2', title: 'Walk the floor', text: 'We map how material, work and records actually move, and find where time and audit risk are being lost.' },
   { when: 'Week 2–6', title: 'Configure the core', text: 'Your products, routings, specs, forms and approvals are set up on our ERP core, with custom pieces where you need them.' },
@@ -99,39 +96,85 @@ export const industries = [
 export const regulatoryNote =
   'Designed to support the record-keeping that frameworks such as FDA 21 CFR Part 11, 21 CFR Part 111 for supplements, ISO 13485, ISO 9001, AS9100 and FSMA call for: audit trails, electronic signatures, document control, lot genealogy and CAPA. Validation and certification remain with each manufacturer; we help you get the evidence together.';
 
-/** Real results from your own plants only. Leave as null until you have the numbers. */
-export const results: { headline: string | null; detail: string | null; hint: string }[] = [
-  { headline: null, detail: null, hint: 'e.g. how much faster month-end close got, and at which company or type of company' },
-  { headline: null, detail: null, hint: 'e.g. time to complete a mock recall or lot trace, before and after' },
-  { headline: null, detail: null, hint: 'e.g. audit outcome, inventory accuracy or hours saved each week' },
-];
-
-export const founder = {
-  name: 'Sagar',
-  role: 'founder',
-  /** Drafted for you; edit it into your own words. */
-  quote:
-    'I built Venture Right’s ERP first for my own companies, because nothing on the market fit how we actually make things. Now we build it for other manufacturers.',
-  /** Your background: years in operations, engineering and development, companies and industries, your role in each. */
-  bio: null as string | null,
-  /** Put a 4:5 portrait in /public (e.g. /public/founder.jpg) and set this to '/founder.jpg'. */
-  photo: null as string | null,
+/**
+ * Screens rebuilt from the ERP systems running in our own plants.
+ * Company, customer and people names and every figure here are invented on purpose:
+ * never paste real data from those systems into this file.
+ */
+export const screens = {
+  ops: {
+    side: ['Action list', 'Dashboard', 'Production', 'Quality', 'Document control', 'Planning', 'Maintenance', 'Purchasing'],
+    on: 1,
+    url: 'erp / dashboard',
+    kpis: [
+      { label: 'Open production jobs', value: '412', note: '38 due this week' },
+      { label: 'Active part numbers', value: '3,180' },
+      { label: 'Open NCRs', value: '14', note: '2 awaiting disposition' },
+      { label: 'On-time delivery, 90 days', value: '91%', tone: 'g', note: 'up 4 pts' },
+    ],
+    weeks: [['Oct 19', 1900], ['Oct 26', 2150], ['Nov 2', 2050], ['Nov 9', 2400], ['Nov 16', 2600], ['Nov 23', 2250], ['Nov 30', 2500], ['Dec 7', 1300]] as [string, number][],
+    customers: [['Northbeam Surgical', 980], ['Halden Orthopedics', 610], ['Corvane Medical', 240], ['Tessel Aero', 150], ['Wrenfield Labs', 90]] as [string, number][],
+  },
+  lead: {
+    side: ['Leadership', 'Daily plan', 'Status board', 'Ship plan', 'Work centers', 'Hot list', 'Vendors', 'Inventory'],
+    on: 0,
+    url: 'erp / leadership',
+    kpis: [
+      { label: 'Open backlog', value: '$1.2M', note: '164 jobs' },
+      { label: 'Bookings, 30 days', value: '$310k', tone: 'g', note: 'up 12%' },
+      { label: 'Past due', value: '$96k', tone: 'r', note: '18 jobs' },
+      { label: 'WIP completion', value: '62%', note: 'ops scanned this week' },
+    ],
+    /** station, $k waiting, parts, avg wait, $k past due */
+    bottlenecks: [['Mill cell 2', 62, 28, '19 d', 31], ['Laser marking', 48, 74, '26 d', 22], ['Saw and raw stock', 21, 12, '9 d', 8], ['Final assembly', 17, 10, '6 d', 0], ['Lathe cell', 14, 9, '5 d', 0]] as [string, number, number, string, number][],
+  },
+  qa: {
+    side: ['Overview', 'Scorecard', 'NCRs', 'Corrective actions', 'Returns', 'Supplier quality', 'Activity'],
+    on: 2,
+    url: 'erp / quality / ncrs',
+    kpis: [
+      { label: 'NCRs, 12 months', value: '148', note: '131 internal, 17 supplier' },
+      { label: 'Units affected', value: '1,260' },
+      { label: 'Scrap cost', value: '$14.8k' },
+      { label: 'Awaiting MRB', value: '3', tone: 'r' },
+    ],
+    failures: [['Insufficient potting', 212], ['Wrong program selected', 140], ['Routing error', 96], ['Low weld energy', 71], ['Damaged in handling', 58]] as [string, number][],
+    ncrs: [['NCR-3104', 'PX-1182-B', 12, 'Rework', 'open'], ['NCR-3103', 'PX-2045-A', 2, 'Scrap', 'open'], ['NCR-3101', 'HM-0907-C', 5, 'Use as is', 'closed'], ['NCR-3098', 'PX-1182-B', 8, 'Scrap', 'closed']] as [string, string, number, string, string][],
+  },
 };
 
-export const plans: { tag: string; title: string; summary: string; items: string[]; price: string | null; highlight?: boolean }[] = [
+export const teamQuote =
+  'We built this ERP first for our own companies, because nothing on the market fit how we actually make things. Now we build it for other manufacturers.';
+
+export const team = [
+  {
+    name: 'Sagar Sheth',
+    role: 'Co-founder',
+    photo: '/team/sagar.jpg',
+    linkedin: 'https://www.linkedin.com/in/sagarsheth/',
+    bio: 'Sagar has run manufacturing businesses for nearly two decades. Since 2008 he has been CEO of Moebius, a precision orthopedic implant manufacturer in Lansing, Michigan, and he is also President of Maxi Grip, which builds hydraulic workholding, automation and robotic controls. He started at General Motors as a release and quality engineer, then moved into global purchasing. He holds an MS in Aerospace Engineering from the University of Minnesota and a Manufacturing Engineering certificate from Purdue, and he designed the ERP systems his companies run on today.',
+  },
+  {
+    name: 'Rob Willoughby',
+    role: 'Co-founder',
+    photo: '/team/rob.jpg',
+    linkedin: 'https://www.linkedin.com/in/rob-willoughby-b522b14/',
+    bio: 'Rob brings about 25 years of orthopedic device experience across quality, manufacturing engineering and product development. He spent more than two decades at Ortho Development, from quality and manufacturing engineer to product development and strategic manufacturing engineering manager. He then led concurrent engineering at Vilex and earlier ran quality control at Orthofix. Today he is VP of Quality and New Business Development at Moebius. Having worked on the OEM side, he knows what regulated manufacturers and their customers need from their systems: FMEA, verification and validation, and records that stand up to an audit.',
+  },
+];
+
+export const plans: { tag: string; title: string; summary: string; items: string[]; highlight?: boolean }[] = [
   {
     tag: 'Start here',
     title: 'Operations assessment',
     summary: 'A short, fixed-fee engagement.',
     items: ['On-site or remote walk-through', 'Map of gaps in traceability, quality and costing', 'A clear recommendation, including when not to build'],
-    price: null,
   },
   {
     tag: 'Most common',
     title: 'ERP setup',
     summary: 'A fixed-scope build on our core.',
     items: ['Configuration to your process', 'Data migration and integrations', 'Training and go-live support'],
-    price: null,
     highlight: true,
   },
   {
@@ -139,6 +182,5 @@ export const plans: { tag: string; title: string; summary: string; items: string
     title: 'Ongoing support',
     summary: 'A monthly plan.',
     items: ['Support from the team that built it', 'Changes and new features', 'Help preparing for audits'],
-    price: null,
   },
 ];

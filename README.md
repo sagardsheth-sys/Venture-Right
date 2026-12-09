@@ -9,7 +9,8 @@ Built with [Astro](https://astro.build) as a fully static site (plain HTML and C
 Almost all copy lives in one file: **`src/data/site.ts`**.
 
 - Anything set to `null` is a **placeholder**. It shows on the site as a yellow, dashed highlight so it can't be missed. Replace `null` with the real text in quotes and the highlight goes away.
-- Placeholders to fill before launch: email, phone, booking link, city, the three results, founder bio and photo, the three prices, and confirming the timeline ranges (`timelinesConfirmed = true`).
+- Placeholder still to fill: `contact.bookingUrl` (until it is set, the contact button opens an email). Team photos live in `public/team/`.
+- The "Already running in real plants" screens (`screens` in `src/data/site.ts`) are rebuilt from our live ERPs with every name and figure changed. Never paste real data from those systems into this repo.
 - Only publish real results from plants you own or operate. No invented clients, testimonials, numbers or certifications.
 
 Section headings and layout are in `src/pages/index.astro`; colours and type are in `src/styles/global.css`.
