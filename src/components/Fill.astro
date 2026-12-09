@@ -1,0 +1,6 @@
+---
+// Shows `value` when set; otherwise a highlighted placeholder with a hint.
+interface Props { value?: string | null; hint: string; class?: string }
+const { value, hint, class: cls = '' } = Astro.props;
+---
+{value ? <span class={cls}>{value}</span> : <span class={`fill ${cls}`.trim()} data-placeholder>{hint}</span>}

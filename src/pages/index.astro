@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Fill from '../components/Fill.astro';
+import LotTrace from '../components/LotTrace.astro';
+import {
+  hero, changes, capabilities, compare, steps, timelinesConfirmed, industries,
+  regulatoryNote, results, founder, plans, contact,
+} from '../data/site';
+const book = contact.bookingUrl || '#contact';
+---
+<Base>
+  <header class="band hero" id="top">
+    <div class="wrap">
+      <div class="htop">
+        <div>
+          <h1>{hero.title}</h1>
+          <p class="lede">{hero.lede}</p>
+        </div>
+        <aside>
+          <p>{hero.aside}</p>
+          <div class="ctas">
+            <a class="btn b1" href={book}>Book a 30-minute call</a>
+            <a class="btn b2" href="#process">See how it works</a>
+          </div>
+        </aside>
+      </div>
+      <LotTrace />
+    </div>
+  </header>
+
+  <section class="band blue cap" aria-label="What changes">
+    <div class="wrap capin">
+      {changes.map((c) => <div><h3>{c.title}</h3><p>{c.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="band" id="outcomes">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>We sell outcomes. The software is how we get there.</h2>
+        <p class="sub">Every engagement starts with the operational problems costing you the most time, money or audit risk, and the system is built to fix those first.</p>
+      </div>
+      <div class="grid3">
+        {capabilities.map((c) => (
+          <div class="cell"><div class="ic"><Icon name={c.icon} /></div><h3>{c.title}</h3><p>{c.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="approach" style="background:var(--panel)">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Operator-led, not just a dev shop.</h2>
+        <p class="sub">We have run plants, managed quality and closed the books. That experience decides what gets built, and AI-assisted development lets us build it in weeks rather than years.</p>
+      </div>
+      <div class="compare">
+        <div class="col them">
+          <h3>The usual options</h3>
+          <ul>{compare.them.map((t) => <li><Icon name="x" /><span>{t}</span></li>)}</ul>
+        </div>
+        <div class="col us">
+          <h3>Venture Right</h3>
+          <ul>{compare.us.map((t) => <li><Icon name="ok" /><span>{t}</span></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>From first walk-through to go-live, then ongoing support.</h2>
+        <p class="sub">A fixed setup engagement gets you live. A monthly support plan keeps the system improving as your business changes.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li><div class="wk">{s.when}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+      <p class="note" style="margin-top:22px">
+        Timelines are typical ranges and depend on scope.
+        {!timelinesConfirmed && <span class="fill" data-placeholder>Confirm or adjust these ranges</span>}
+      </p>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Built for regulated manufacturing.</h2>
+        <p class="sub">Small and mid-size manufacturers where traceability, documentation and quality control are part of the job, not an afterthought.</p>
+      </div>
+      <div class="inds">{industries.map((t) => <span>{t}</span>)}</div>
+      <p class="reg">{regulatoryNote}</p>
+    </div>
+  </section>
+
+  <section class="band" id="proof">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Already running in real plants.</h2>
+        <p class="sub">Our ERP core runs today in manufacturing businesses we own or operate. These are the results we have seen there.</p>
+      </div>
+      <div class="proof">
+        {results.map((r, i) => (
+          <div class="pc">
+            <Fill class="big" value={r.headline} hint={`Result ${i + 1}`} />
+            <p><Fill value={r.detail} hint={r.hint} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="founder" style="background:var(--panel)">
+    <div class="wrap founder">
+      {founder.photo
+        ? <img class="photo" style="object-fit:cover;padding:0;border:0" src={founder.photo} alt={`${founder.name}, ${founder.role} of Venture Right`} width="380" height="475" />
+        : <div class="photo"><span><span class="fill" data-placeholder>Founder photo</span><br />4:5 portrait works best</span></div>}
+      <div>
+        <h2>{founder.name}, {founder.role}</h2>
+        <blockquote>{founder.quote}</blockquote>
+        <p class="who"><Fill value={founder.bio} hint="Add your background: years in operations, engineering and development, the companies and industries you have run, and your role in each." /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="engage">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Simple ways to work with us.</h2>
+        <p class="sub">Start small with an assessment, or go straight to a full build. Every system comes with support from the people who built it.</p>
+      </div>
+      <div class="plans">
+        {plans.map((p) => (
+          <div class={p.highlight ? 'plan hl' : 'plan'}>
+            <span class="tag">{p.tag}</span>
+            <h3>{p.title}</h3>
+            <p class="sub" style="font-size:15.5px">{p.summary}</p>
+            <ul>{p.items.map((x) => <li>{x}</li>)}</ul>
+            <p><Fill value={p.price} hint="Pricing or “by quote”" /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band blue cta" id="contact">
+    <div class="wrap ctain">
+      <div>
+        <h2>Tell us where your operation hurts.</h2>
+        <p class="sub" style="margin-top:14px">A 30-minute call with an operator, not a salesperson. We will tell you honestly whether a custom system makes sense for you.</p>
+      </div>
+      <div>
+        <div class="ctas">
+          {contact.bookingUrl
+            ? <a class="btn b1" href={contact.bookingUrl}>Book a call</a>
+            : contact.email
+              ? <a class="btn b1" href={`mailto:${contact.email}`}>Email us</a>
+              : <a class="btn b1" href="#contact">Book a call</a>}
+        </div>
+        <p class="contact">
+          Email: {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span class="fill" data-placeholder>hello@yourdomain.com</span>}<br />
+          Phone: {contact.phone ? <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a> : <span class="fill" data-placeholder>your number</span>}<br />
+          {!contact.bookingUrl && <>Booking link: <span class="fill" data-placeholder>your Calendly or booking URL</span></>}
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

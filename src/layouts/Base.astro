@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Fill from '../components/Fill.astro';
+import { meta, contact } from '../data/site';
+interface Props { title?: string; description?: string }
+const { title = meta.title, description = meta.description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const book = contact.bookingUrl || '/#contact';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="/#top"><Logo />Venture Right</a>
+      <div class="links">
+        <a href="/#outcomes">Outcomes</a>
+        <a href="/#approach">Approach</a>
+        <a href="/#process">How it works</a>
+        <a href="/#founder">About</a>
+        <a class="btn b1" href={book}>Book a call</a>
+      </div>
+    </div>
+  </nav>
+
+  <slot />
+
+  <footer>
+    <div class="wrap">
+      <span>© {year} Venture Right. Custom ERP for regulated manufacturers.</span>
+      <span><Fill value={contact.location} hint="City, State" /></span>
+    </div>
+  </footer>
+</body>
+</html>
