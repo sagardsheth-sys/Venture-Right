@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { trace } from '../data/site';
+const done = `Full genealogy retrieved: ${trace.steps.length} steps, ${trace.steps.length} signatures.`;
+---
+<section class="rec" aria-label="Sample lot trace record">
+  <div class="rhead">
+    <b>Lot trace: {trace.lot}</b>
+    <span>Forward and backward genealogy, every step signed</span>
+  </div>
+  <ol class="route" id="route" data-lot={trace.lot} data-done={done}>
+    <li class="bar" id="bar" aria-hidden="true" style="width:84%"></li>
+    {trace.steps.map((s) => (
+      <li class="st on">
+        <div class="dot"><Icon name={s.icon} /></div>
+        <h3>{s.title}</h3>
+        <div class="id">{s.id}</div>
+        <div class="sig">{s.sig}</div>
+        <span class="stamp">{s.stamp}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="rfoot">
+    <span class="t" id="tstat" aria-live="polite">{done}</span>
+    <button type="button" id="replay">Trace again</button>
+  </div>
+  <p class="note" style="margin-top:10px">Sample record for illustration.</p>
+</section>
+
+<script>
+  const R = document.getElementById('route')!;
+  const sts = [...R.querySelectorAll<HTMLElement>('.st')];
+  const bar = document.getElementById('bar')!;
+  const tstat = document.getElementById('tstat')!;
+  const done = R.dataset.done!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers: number[] = [];
+  const run = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (reduce) {
+      sts.forEach((s) => s.classList.add('on'));
+      bar.style.width = '84%';
+      tstat.textContent = done;
+      return;
+    }
+    sts.forEach((s) => s.classList.remove('on'));
+    bar.style.transition = 'none';
+    bar.style.width = '0';
+    tstat.textContent = `Tracing lot ${R.dataset.lot}…`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ''; bar.style.width = '84%'; }));
+    sts.forEach((s, k) =>
+      timers.push(window.setTimeout(() => {
+        s.classList.add('on');
+        if (k === sts.length - 1) tstat.textContent = done;
+      }, 250 + k * 380)),
+    );
+  };
+  document.getElementById('replay')!.addEventListener('click', run);
+  if (!reduce) setTimeout(run, 600);
+</script>
